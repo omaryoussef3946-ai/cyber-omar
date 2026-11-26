@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – CYBERSHIELD Enterprise Security</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 2.5rem;
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <div class="glass-card auth-card">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div class="brand-icon" style="margin: 0 auto 1rem; width: 48px; height: 48px;">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      </div>
+      <h2 style="font-size: 1.5rem; font-weight: 800;">CYBERSHIELD</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Enterprise Cybersecurity & Cryptography Portal</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="email">Work Email</label>
+        <input type="email" id="email" class="form-input" placeholder="admin@cybershield.local" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Account Password</label>
+        <input type="password" id="password" class="form-input" placeholder="••••••••••••" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Sign In to Dashboard</button>
+    </form>
+
+    <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); text-align: center;">
+      <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 0.75rem;">Quick Demo Profiles (Instant Fill):</span>
+      <div style="display: flex; gap: 0.5rem; justify-content: center;">
+        <button type="button" id="btn-demo-admin" class="btn btn-secondary btn-sm">Administrator</button>
+        <button type="button" id="btn-demo-analyst" class="btn btn-secondary btn-sm">Analyst</button>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.82rem; color: var(--text-muted);">
+      Don't have an account? <a href="register.html">Create Account</a>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

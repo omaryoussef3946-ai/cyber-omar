@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cryptography Lab – CYBERSHIELD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .crypto-nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+      overflow-x: auto;
+    }
+    .crypto-nav-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: var(--transition-fast);
+    }
+    .crypto-nav-btn.active {
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-purple);
+      border-color: var(--border-purple);
+    }
+    .crypto-section {
+      display: none;
+    }
+    .crypto-section.active {
+      display: block;
+    }
+    .status-box-safe {
+      padding: 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-sm);
+      color: var(--accent-safe);
+      margin-top: 1rem;
+    }
+    .status-box-danger {
+      padding: 1rem;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: var(--radius-sm);
+      color: var(--accent-danger);
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CYBERSHIELD</span>
+          <span class="brand-subtitle">Security Suite</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Core Operations</span>
+        <a href="index.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Dashboard
+        </a>
+        <a href="phishing.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          Phishing Detection
+        </a>
+        <a href="password-analyzer.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Password Analyzer
+        </a>
+        <a href="vault.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+          Secure Password Vault
+        </a>
+        <a href="cryptography.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Cryptography Lab
+        </a>
+
+        <span class="nav-section-label" style="margin-top: 1rem;">Intelligence & Audit</span>
+        <a href="reports.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Security Reports
+        </a>
+        <a href="settings.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="user-info">
+            <div class="user-avatar">AD</div>
+            <div>
+              <div class="user-name">Administrator</div>
+              <div class="user-role">ADMIN</div>
+            </div>
+          </div>
+          <button class="btn-logout" title="Sign Out">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" style="background:none;border:none;color:white;cursor:pointer;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title-box">
+            <h1>Educational Cryptography Lab</h1>
+            <p>Hands-on interactive laboratory demonstrating modern symmetric, asymmetric, integrity, and digital signature algorithms</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Lab Navigation Tabs -->
+        <div class="crypto-nav">
+          <button class="crypto-nav-btn active" data-target="sec-aes">A. AES-256-GCM (Symmetric)</button>
+          <button class="crypto-nav-btn" data-target="sec-rsa">B. RSA-2048 & OAEP (Asymmetric)</button>
+          <button class="crypto-nav-btn" data-target="sec-sha">C. SHA-256 (Integrity)</button>
+          <button class="crypto-nav-btn" data-target="sec-signature">D. Digital Signatures</button>
+          <button class="crypto-nav-btn" data-target="sec-learning">E. Encryption Learning Center</button>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION A: AES-256-GCM -->
+        <!-- ================================================================ -->
+        <div id="sec-aes" class="crypto-section active">
+          <div class="glass-card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">AES-256-GCM Authenticated Encryption</h3>
+                <p class="card-subtitle">Galois/Counter Mode provides both Confidentiality and Authenticity (AEAD)</p>
+              </div>
+              <span class="badge badge-cyan">Symmetric 256-bit</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div>
+                <div class="form-group">
+                  <label class="form-label">Demonstration Message (Plaintext)</label>
+                  <textarea id="aes-plaintext" class="form-textarea" placeholder="Enter confidential message to encrypt...">Classified Exam Question Paper: Cryptography Final Exam 2026.</textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Shared Secret Key / Password</label>
+                  <input type="text" id="aes-key" class="form-input" value="SuperSecretProfessorKey#2026">
+                </div>
+                <button type="button" id="btn-aes-encrypt" class="btn btn-primary">Encrypt with AES-256-GCM</button>
+              </div>
+
+              <div>
+                <div class="form-group">
+                  <label class="form-label">Ciphertext (Hex Output)</label>
+                  <input type="text" id="aes-cipher-out" class="form-input form-input-mono" readonly placeholder="Output hex ciphertext...">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                  <div class="form-group">
+                    <label class="form-label">Random Nonce (IV)</label>
+                    <input type="text" id="aes-nonce-out" class="form-input form-input-mono" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Authentication Tag</label>
+                    <input type="text" id="aes-tag-out" class="form-input form-input-mono" readonly>
+                  </div>
+                </div>
+                <input type="hidden" id="aes-salt-out">
+
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                  <button type="button" id="btn-aes-decrypt" class="btn btn-secondary">Decrypt Message</button>
+                  <button type="button" id="btn-aes-tamper" class="btn btn-danger btn-sm">Simulate Tampering (1 Byte)</button>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label class="form-label">Decrypted Verification Result</label>
+                  <input type="text" id="aes-decrypted-out" class="form-input form-input-mono" readonly placeholder="Awaiting decryption...">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION B: RSA-2048 & OAEP -->
+        <!-- ================================================================ -->
+        <div id="sec-rsa" class="crypto-section">
+          <div class="glass-card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">RSA-2048 Public-Key Cryptography</h3>
+                <p class="card-subtitle">Asymmetric encryption utilizing Optimal Asymmetric Encryption Padding (RSA-OAEP)</p>
+              </div>
+              <button id="btn-rsa-keygen" class="btn btn-purple btn-sm">Generate New 2048-bit Keypair</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="form-group">
+                <label class="form-label">Public Key (Can be publicly distributed)</label>
+                <textarea id="rsa-public-key" class="form-textarea form-input-mono" style="font-size: 0.75rem; height: 140px;" placeholder="Click 'Generate Keypair' to initialize RSA keys..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Private Key (Must remain strictly secret)</label>
+                <textarea id="rsa-private-key" class="form-textarea form-input-mono" style="font-size: 0.75rem; height: 140px;" placeholder="Private key will appear here..."></textarea>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+              <div>
+                <div class="form-group">
+                  <label class="form-label">Plaintext Demonstration Message</label>
+                  <input type="text" id="rsa-plaintext" class="form-input" value="Symmetric Session Key = 0x99AABBCCDDEEFF00">
+                </div>
+                <button type="button" id="btn-rsa-encrypt" class="btn btn-primary">Encrypt with Public Key (RSA-OAEP)</button>
+              </div>
+
+              <div>
+                <div class="form-group">
+                  <label class="form-label">Asymmetric Ciphertext</label>
+                  <input type="text" id="rsa-cipher-out" class="form-input form-input-mono" readonly placeholder="Ciphertext hex...">
+                </div>
+                <button type="button" id="btn-rsa-decrypt" class="btn btn-secondary">Decrypt with Private Key</button>
+                <div class="form-group" style="margin-top: 0.75rem;">
+                  <label class="form-label">Decrypted Message</label>
+                  <input type="text" id="rsa-decrypted-out" class="form-input form-input-mono" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--text-muted);">
+              <strong>Hybrid Encryption Architectural Note:</strong> RSA mathematical operations are computationally intensive and can only encrypt data shorter than the key modulus minus padding overhead. In real-world enterprise protocols (such as TLS and PGP), RSA is used exclusively to exchange a random 256-bit symmetric session key, and high-speed AES-256-GCM is used to encrypt the actual bulk payload.
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION C: SHA-256 -->
+        <!-- ================================================================ -->
+        <div id="sec-sha" class="crypto-section">
+          <div class="glass-card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">SHA-256 Cryptographic Hash Function</h3>
+                <p class="card-subtitle">Deterministic, one-way collision-resistant digest function</p>
+              </div>
+              <span class="badge badge-safe">One-Way Integrity</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Input String (Type anything to witness the Avalanche Effect)</label>
+              <textarea id="sha-input" class="form-textarea" placeholder="Type text here to compute its SHA-256 hash immediately...">CyberShield Platform Integrity Check 2026</textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">SHA-256 Message Digest (256 bits = 64 Hexadecimal Characters)</label>
+              <input type="text" id="sha-result" class="form-input form-input-mono" readonly style="font-size: 1rem; color: var(--accent-cyan);">
+            </div>
+
+            <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; font-size: 0.82rem;">
+              <div style="padding: 1rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                <strong style="color: var(--accent-cyan); display: block; margin-bottom: 0.25rem;">One-Way Property (Pre-image Resistance)</strong>
+                Given a hash value `h`, it is computationally infeasible to find the original message `m` such that `H(m) = h`. Hashing is NOT encryption because there is no decryption key.
+              </div>
+              <div style="padding: 1rem; background: rgba(0,0,0,0.25); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                <strong style="color: var(--accent-safe); display: block; margin-bottom: 0.25rem;">Avalanche Effect</strong>
+                Changing even a single bit or punctuation mark in the input flips approximately 50% of the output bits in an unpredictable manner.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION D: DIGITAL SIGNATURES -->
+        <!-- ================================================================ -->
+        <div id="sec-signature" class="crypto-section">
+          <div class="glass-card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Digital Signatures (SHA256withRSA)</h3>
+                <p class="card-subtitle">Provides Non-Repudiation, Integrity, and Proven Origin</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Official Document / Message to Sign</label>
+              <textarea id="sign-message-input" class="form-textarea">I hereby certify that all students have completed the Cybersecurity & Cryptography Capstone Project with distinction.</textarea>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem;">
+              <button type="button" id="btn-sign-message" class="btn btn-primary">Sign Message (Private Key)</button>
+              <button type="button" id="btn-verify-signature" class="btn btn-secondary">Verify Signature (Public Key)</button>
+              <button type="button" id="btn-tamper-signature" class="btn btn-danger btn-sm">Corrupt Signature</button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Cryptographic Signature (Hexadecimal Output)</label>
+              <textarea id="signature-hex-out" class="form-textarea form-input-mono" style="height: 90px;" placeholder="Signature hex will be displayed here..."></textarea>
+            </div>
+
+            <div id="signature-status-box" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION E: ENCRYPTION LEARNING CENTER -->
+        <!-- ================================================================ -->
+        <div id="sec-learning" class="crypto-section">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+            <div class="glass-card">
+              <h3 class="card-title" style="color: var(--accent-cyan); margin-bottom: 0.75rem;">1. What is Cryptography?</h3>
+              <p style="font-size: 0.88rem; line-height: 1.6;">
+                Cryptography is the discipline of protecting information and communications through mathematical codes. It guarantees the CIA triad: <strong>Confidentiality</strong> (secrets remain concealed), <strong>Integrity</strong> (unauthorized modifications are detected), and <strong>Authenticity / Non-Repudiation</strong> (verifying origin).
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="card-title" style="color: var(--accent-safe); margin-bottom: 0.75rem;">2. Symmetric vs Asymmetric</h3>
+              <p style="font-size: 0.88rem; line-height: 1.6;">
+                <strong>Symmetric Encryption (e.g. AES):</strong> Uses the same secret key for both encryption and decryption. Extremely fast and optimal for bulk storage and vault credentials.<br>
+                <strong>Asymmetric Encryption (e.g. RSA):</strong> Uses a mathematically bound key pair (Public Key to encrypt, Private Key to decrypt). Solves the key-distribution dilemma.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="card-title" style="color: var(--accent-purple); margin-bottom: 0.75rem;">3. Hashing vs Encryption</h3>
+              <p style="font-size: 0.88rem; line-height: 1.6;">
+                Encryption is a <strong>two-way</strong> function: plaintext is transformed into ciphertext and can be reversed using a decryption key. <strong>Hashing is strictly one-way</strong>: an arbitrary-length input produces a fixed-size digest that cannot be decrypted. Hashing is used for file integrity, password authentication, and digital signatures.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="card-title" style="color: var(--accent-warning); margin-bottom: 0.75rem;">4. AES-256-GCM Architecture</h3>
+              <p style="font-size: 0.88rem; line-height: 1.6;">
+                Older modes like AES-CBC or AES-ECB only encrypt data but fail to authenticate it, making them vulnerable to padding-oracle attacks. <strong>AES-256-GCM</strong> combines counter-mode confidentiality with a Galois authentication tag (AEAD). If an attacker flips even a single bit in the ciphertext, the decryption algorithm immediately detects tag mismatch and aborts!
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="card-title" style="color: var(--accent-cyan); margin-bottom: 0.75rem;">5. Argon2id & PBKDF2</h3>
+              <p style="font-size: 0.88rem; line-height: 1.6;">
+                General hash algorithms like MD5 or SHA-256 are engineered to run quickly on hardware, which makes them disastrous for password storage (attackers can compute billions of guesses per second on GPUs). <strong>Argon2id and PBKDF2</strong> are memory-hard and computationally intensive Key Derivation Functions that intentionally slow down brute-force attacks.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <h3 class="card-title" style="color: var(--accent-safe); margin-bottom: 0.75rem;">6. Digital Signatures</h3>
+              <p style="font-size: 0.88rem; line-height: 1.6;">
+                A digital signature is produced by hashing a message with SHA-256 and encrypting the resulting digest using the sender's <strong>Private Key</strong>. Any recipient with the corresponding <strong>Public Key</strong> can decrypt the signature and compare it with the recalculated hash, proving that the author signed it and the content was unaltered.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/crypto.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "cybershield",
+  "version-string": "1.0.0",
+  "description": "CyberShield - Advanced Cybersecurity & Cryptography Management System",
+  "homepage": "https://github.com/cybershield/platform",
+  "dependencies": [
+    "cpp-httplib",
+    "nlohmann-json",
+    "openssl",
+    "libpqxx"
+  ]
+}
